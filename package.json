@@ -44,7 +44,7 @@
 	},
 	"scripts": {
 		"build": "rollup --bundleConfigAsCjs --config rollup.config.js",
-		"dist": "npm run build && npm run publish",
+		"dist": "npm run build && npm publish",
 		"lint": "eslint ./src",
 		"watch": "rollup -w --bundleConfigAsCjs --config rollup.config.js"
 	},
