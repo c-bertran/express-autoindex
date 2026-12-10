@@ -2,7 +2,6 @@ import chardet from 'chardet';
 import { accessSync, constants, createReadStream, readFileSync, statSync } from 'fs';
 import { readdir, stat } from 'fs/promises';
 import { STATUS_CODES } from 'http';
-import mime from 'mime';
 import { platform } from 'os';
 import { posix, resolve, win32 } from 'path';
 import errorsMap from './errorsMap';
@@ -279,11 +278,11 @@ class Autoindex {
 	}
 
 	private file(data: serveConfig, stat: Stats, res: Response, next: NextFunction) {
-		const mimeType = mime.getType(data.serverPath) ?? 'application/octet-stream';
 		const lastModified = this.dateToHTMLDate(stat.mtime);
 
-		chardet.detectFile(data.serverPath, { sampleSize: 256 })
-			.then((encoding) => {
+		Promise.all([import('mime'), chardet.detectFile(data.serverPath, { sampleSize: 256 })])
+			.then(([{ default: mime }, encoding]) => {
+				const mimeType = mime.getType(data.serverPath) ?? 'application/octet-stream';
 				res.setHeader('Content-Length', stat.size);
 				res.setHeader('Content-Type', `${mimeType}; charset=${encoding ?? 'UTF-8'}`);
 				if (lastModified)

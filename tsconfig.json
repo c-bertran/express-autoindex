@@ -1,6 +1,5 @@
 {
 	"compilerOptions": {
-		"baseUrl": ".",
 		"composite": true,
 		"declaration": true,
 		"declarationDir": "dist/types",
@@ -10,7 +9,7 @@
 		"isolatedModules": true,
 		"lib": ["ESNext"],
 		"allowJs": true,
-		"moduleResolution": "Node",
+		"moduleResolution": "Bundler",
 		"outDir": "dist",
 		"resolveJsonModule": true,
 		"skipLibCheck": true,
